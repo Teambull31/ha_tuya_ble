@@ -1,0 +1,57 @@
+# Ceiling fan with CCT light C1258_P0_B3_LT05. DP IDs come from the Tuya cloud
+# local_strategy (HA tuya diagnostics): 20 switch_led, 21 work_mode,
+# 22 bright_value 10-1000, 23 temp_value 0-1000, 60 fan_switch,
+# 61 fan_mode [fresh, nature], 62 fan_speed 1-100, 63 fan_direction
+# [forward, reverse], 66 fan_beep. No fan platform exists, so the fan is
+# exposed as switch + number + selects.
+category: fsd
+product_id: vvqb1upv
+device_name: Ceiling fan C1258
+model_name: C1258_P0_B3_LT05
+entities:
+  light:
+    - translation_key: switch_led
+      name: Light
+      switch_dp_id: 20
+      color_mode_dp_id: 21
+      brightness_dp_id: 22
+      color_temp_dp_id: 23
+      brightness_min: 10
+      brightness_max: 1000
+      color_temp_min: 0
+      color_temp_max: 1000
+  switch:
+    - dp_id: 60
+      translation_key: fan_switch
+      name: Fan
+      icon: mdi:ceiling-fan
+    - dp_id: 66
+      translation_key: fan_beep
+      name: Beep
+      icon: mdi:volume-high
+      entity_category: config
+  number:
+    - dp_id: 62
+      translation_key: fan_speed
+      name: Fan speed
+      icon: mdi:fan
+      unit: "%"
+      mode: slider
+      min_value: 1
+      max_value: 100
+      step: 1
+  select:
+    - dp_id: 61
+      translation_key: fan_mode
+      name: Fan mode
+      icon: mdi:weather-windy
+      options:
+        - fresh
+        - nature
+    - dp_id: 63
+      translation_key: fan_direction
+      name: Fan direction
+      icon: mdi:rotate-3d-variant
+      options:
+        - forward
+        - reverse
